@@ -4,11 +4,15 @@ import { CFG, MARCA, esc, asset, absoluto, absolutoAsset, preloadPoster } from '
 export const PROPOSTAS = { a: 'Borboleta', b: 'Aguarela', c: 'Recreio', d: 'Mistura' };
 const TITULO_INICIO = `${MARCA.nome} — animação infantil`;
 
+/** As páginas que só algumas propostas têm: nas outras, a barrinha leva ao início. */
+const SO_NAS = { '/mascotes/': ['d'] };
+
 function propostas(caminho) {
   if (!CFG.previa || !CFG.propostas) return '';
   const links = Object.entries(CFG.propostas).map(([v, base]) => {
     const atual = v === CFG.variante;
-    return `<a href="${base}${caminho}"${atual ? ' aria-current="true"' : ''}><strong>${v.toUpperCase()}</strong><span> ${esc(PROPOSTAS[v])}</span></a>`;
+    const destino = SO_NAS[caminho] && !SO_NAS[caminho].includes(v) ? '/' : caminho;
+    return `<a href="${base}${destino}"${atual ? ' aria-current="true"' : ''}><strong>${v.toUpperCase()}</strong><span> ${esc(PROPOSTAS[v])}</span></a>`;
   }).join('');
   return `<aside class="propostas" data-fixo aria-label="As propostas do site"><span>Site</span>${links}</aside>`;
 }

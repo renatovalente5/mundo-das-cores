@@ -23,9 +23,9 @@ const paginas = [];
     if (statSync(f).isDirectory()) { if (n !== 'assets') andar(f); } else if (n.endsWith('.html')) paginas.push(f);
   }
 })(site);
-const porProposta = 9; // início, animação, insufláveis, sobre, orçamento, contactos, termos, privacidade, 404
-const PROPOSTAS = 4; // A, B, C e D
-if (paginas.length !== PROPOSTAS * porProposta) falha(site, `esperava ${PROPOSTAS * porProposta} páginas (${PROPOSTAS} propostas × ${porProposta}), há ${paginas.length}`);
+// A, B e C: início, animação, insufláveis, sobre, orçamento, contactos, termos, privacidade e 404; a D tem ainda as mascotes
+const esperadas = 3 * 9 + 10;
+if (paginas.length !== esperadas) falha(site, `esperava ${esperadas} páginas (A, B e C com 9, a D com 10), há ${paginas.length}`);
 
 const semBase = (c) => (base && c.startsWith(base) ? c.slice(base.length) || '/' : c);
 const ficheiroDe = (href) => {

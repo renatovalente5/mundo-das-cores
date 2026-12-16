@@ -107,6 +107,90 @@
   "fy": 0.4,
   "alt": "Duas animadoras com a cara pintada de tigre"
  },
+ "pintura-arco-iris": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.45,
+  "alt": "Arco-íris, flores e borboletas pintados em dois braços"
+ },
+ "pintura-borboleta-rosa": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.55,
+  "alt": "Borboleta cor-de-rosa pintada num braço"
+ },
+ "pintura-medusa-azul": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.45,
+  "alt": "Medusa azul com tentáculos de várias cores pintada num braço"
+ },
+ "pintura-sol": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Sol cor de laranja pintado num braço"
+ },
+ "mascote-1": {
+  "w": 1080,
+  "h": 1080,
+  "larguras": [
+   400,
+   800,
+   1080
+  ],
+  "fx": 0.45,
+  "fy": 0.4,
+  "alt": "Mascote de fraque preto e calças vermelhas, de braços abertos"
+ },
+ "mascote-2": {
+  "w": 836,
+  "h": 1195,
+  "larguras": [
+   400,
+   800,
+   836
+  ],
+  "fx": 0.45,
+  "fy": 0.35,
+  "alt": "Mascote de vestido vermelho às bolinhas brancas, com um laço na cabeça"
+ },
+ "mascote-3": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Mascote de fato vermelho e azul num parque"
+ },
  "balao-flor": {
   "w": 1200,
   "h": 1200,

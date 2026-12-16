@@ -11,6 +11,7 @@ const e = MARCA.empresa;
 export const PAGINAS = {
   animacao: { titulo: 'Animação', frase: 'Escolha o pack festa ou junte as atividades que quiser.' },
   insuflaveis: { titulo: 'Insufláveis', frase: 'Com a nossa animação ou alugados à parte.' },
+  mascotes: { titulo: 'Mascotes', frase: 'Vão à festa para dançar, brincar e dar abraços.' },
   sobre: { titulo: 'Sobre nós', frase: `Animação infantil desde ${MARCA.desde}, com a Letícia e a equipa dela.` },
   orcamento: { titulo: 'Pedir orçamento', frase: 'Diga-nos a data, o local e quantas crianças. A mensagem segue pelo WhatsApp.' },
   contactos: { titulo: 'Contactos', frase: 'Fale connosco pelo WhatsApp, por telefone ou por email.' },
