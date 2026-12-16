@@ -291,3 +291,9 @@
   .v-d .topo__dir { gap: 6px; }
   .v-d .topo__dir .botao { padding: 0 18px; }
 }
+/* a capa com as tintas ao meio (16 dez, à tarde): o texto da capa precisa de mais apoio por cima das cores */
+.v-d .capa__sobre, .v-d .capa__frase { text-shadow: 0 1px 2px rgb(44 20 66 / .5), 0 0 18px rgb(44 20 66 / .65); }
+.v-d .capa__titulo { text-shadow: 0 2px 24px rgb(44 20 66 / .45); }
+@media (min-aspect-ratio: 1/1) {
+  .v-d .capa__fundo::after { background: linear-gradient(rgb(44 20 66 / .55), rgb(44 20 66 / 0) 26%), radial-gradient(62% 55% at 50% 56%, rgb(44 20 66 / .62), rgb(44 20 66 / .2) 75%); }
+}
