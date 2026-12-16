@@ -1,4 +1,4 @@
-/* O que as três propostas partilham: o arranque, o que se lê só no leitor de ecrã, a marca «por confirmar», o Livro
+/* O que as propostas partilham: o arranque, o que se lê só no leitor de ecrã, a marca «por confirmar», o Livro
    de Reclamações discreto, o vídeo da capa por cima do poster, o pedido de orçamento (sem aspeto), as filas que
    deslizam e a barrinha das propostas. O aspeto de cada site está em a.css, b.css e c.css. */
 /* «light dark» (aqui e na meta do layout), sem nenhum estilo escuro: o navegador das apps da Meta no Android, com o
@@ -82,6 +82,8 @@ p, li, dd, label, legend { text-wrap: pretty; }
 .propostas a { color: #fff; text-decoration: none; padding: 9px 12px; border-radius: 999px; white-space: nowrap; }
 .propostas a[aria-current="true"] { background: #fff; color: #111; }
 @media (max-width: 400px) { .propostas > span { display: none; } .propostas a { padding: 9px 9px; } }
+/* com quatro propostas, nos telemóveis estreitos só a que se está a ver leva o nome */
+@media (max-width: 389px) { .propostas a:not([aria-current]) span { display: none; } .propostas a:not([aria-current]) { padding: 9px 12px; } }
 .no-fim { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: opacity .2s, visibility 0s .2s !important; }
 
 @media (prefers-reduced-motion: reduce) {

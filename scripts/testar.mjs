@@ -24,7 +24,8 @@ const paginas = [];
   }
 })(site);
 const porProposta = 9; // início, animação, insufláveis, sobre, orçamento, contactos, termos, privacidade, 404
-if (paginas.length !== 3 * porProposta) falha(site, `esperava ${3 * porProposta} páginas (3 propostas × ${porProposta}), há ${paginas.length}`);
+const PROPOSTAS = 4; // A, B, C e D
+if (paginas.length !== PROPOSTAS * porProposta) falha(site, `esperava ${PROPOSTAS * porProposta} páginas (${PROPOSTAS} propostas × ${porProposta}), há ${paginas.length}`);
 
 const semBase = (c) => (base && c.startsWith(base) ? c.slice(base.length) || '/' : c);
 const ficheiroDe = (href) => {
@@ -99,7 +100,7 @@ for (const f of paginas) {
   const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
   if (/class="lr-/.test(main)) falha(f, 'o Livro de Reclamações (o botão) só vai no rodapé');
 }
-for (const v of ['a', 'b', 'c']) {
+for (const v of ['a', 'b', 'c', 'd']) {
   if (!existsSync(join(site, 'assets/css', v + '.css'))) falha(site, `falta assets/css/${v}.css`);
   if (!existsSync(join(site, 'assets/marca', `partilha-${v}.jpg`))) falha(site, `falta a imagem de partilha da proposta ${v}`);
 }
