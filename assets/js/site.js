@@ -1,0 +1,142 @@
+/* Mundo das Cores — o pouco de JavaScript que as três propostas partilham (tudo funciona sem ele, menos o pedido de
+   orçamento, que sem JavaScript abre o WhatsApp com a mensagem geral, e o vídeo da capa, que fica no poster). */
+(function () {
+  'use strict';
+  var doc = document, html = doc.documentElement;
+  var menosMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || doc).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
+  var parametro = function (n) { var m = new RegExp('[?&]' + n + '=([\\w-]+)').exec(location.search); return m ? m[1] : ''; };
+
+  /* ——— menu do telemóvel ——— */
+  var botaoMenu = $('[data-menu-botao]'), menu = $('[data-menu]');
+  function fecharMenu(devolverFoco) {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true; botaoMenu.setAttribute('aria-expanded', 'false'); html.classList.remove('menu-aberto');
+    if (devolverFoco) botaoMenu.focus();
+  }
+  if (botaoMenu && menu) {
+    botaoMenu.addEventListener('click', function () {
+      if (menu.hidden) {
+        menu.hidden = false; botaoMenu.setAttribute('aria-expanded', 'true'); html.classList.add('menu-aberto');
+        var primeiro = $('a, button', menu); if (primeiro) primeiro.focus();
+      } else fecharMenu(true);
+    });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharMenu(true); });
+    $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { fecharMenu(false); }); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 900) fecharMenu(false); });
+  }
+
+  /* ——— cabeçalho: muda quando se desce (por cima do vídeo é transparente) ——— */
+  var cab = $('[data-cabecalho]');
+  function estadoCabecalho() { if (cab) cab.classList.toggle('rolado', window.scrollY > 8); }
+
+  /* ——— filas que deslizam (setas no computador; o dedo no telemóvel) ——— */
+  $$('[data-fila]').forEach(function (fila) {
+    var lista = $('[data-fila-lista]', fila), ant = $('[data-fila-ant]', fila), seg = $('[data-fila-seg]', fila);
+    if (!lista) return;
+    function passo() {
+      var li = lista.querySelector('li'); if (!li) return lista.clientWidth * 0.85;
+      var gap = parseFloat(getComputedStyle(lista).columnGap) || 0, w = li.getBoundingClientRect().width + gap;
+      return Math.max(1, Math.floor((lista.clientWidth + gap) / w)) * w;
+    }
+    function atualizar() {
+      var max = lista.scrollWidth - lista.clientWidth - 2;
+      fila.classList.toggle('fila--sem-setas', max <= 0);
+      if (ant) ant.disabled = lista.scrollLeft <= 2;
+      if (seg) seg.disabled = lista.scrollLeft >= max;
+    }
+    if (ant) ant.addEventListener('click', function () { lista.scrollBy({ left: -passo(), behavior: menosMovimento ? 'auto' : 'smooth' }); });
+    if (seg) seg.addEventListener('click', function () { lista.scrollBy({ left: passo(), behavior: menosMovimento ? 'auto' : 'smooth' }); });
+    lista.addEventListener('scroll', atualizar, { passive: true });
+    window.addEventListener('resize', atualizar);
+    atualizar();
+  });
+
+  /* ——— filtro dos insufláveis (muda só a lista, a página fica onde está); ?tipo=agua vindo de outra página ——— */
+  var filtrada = $('[data-filtrada]');
+  if (filtrada) {
+    var botoes = $$('[data-filtro]');
+    var aplicar = function (f, guardar) {
+      botoes.forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-filtro') === f)); });
+      $$('[data-tipo]', filtrada).forEach(function (li) { li.hidden = !!f && li.getAttribute('data-tipo') !== f; });
+      if (guardar && history.replaceState) history.replaceState(null, '', location.pathname + (f ? '?tipo=' + f : ''));
+    };
+    botoes.forEach(function (b) { b.addEventListener('click', function () { aplicar(b.getAttribute('data-filtro'), true); }); });
+    var inicial = parametro('tipo');
+    if (inicial && $('[data-filtro="' + inicial + '"]')) aplicar(inicial, false);
+  }
+
+  /* ——— o pedido de orçamento: escreve a mensagem e abre o WhatsApp (nada fica guardado no site) ——— */
+  var form = $('[data-pedido]');
+  if (form) {
+    var numero = (form.getAttribute('action').match(/wa\.me\/(\d+)/) || [])[1];
+    var marcar = function (valor) { var c = form.querySelector('input[name="atividade"][value="' + valor + '"]'); if (c) c.checked = true; };
+    var ins = parametro('insuflavel');
+    if (ins && form.insuflavel.querySelector('option[value="' + ins + '"]')) { form.insuflavel.value = ins; marcar('insuflaveis'); }
+    var at = parametro('atividade'); if (at) marcar(at);
+    form.insuflavel.addEventListener('change', function () { if (form.insuflavel.value) marcar('insuflaveis'); });
+    var aviso = doc.createElement('p'); aviso.className = 'pedido__aviso'; aviso.setAttribute('role', 'alert'); aviso.hidden = true;
+    var fim = form.querySelector('[class$="__fim"]'); if (fim) fim.prepend(aviso); else form.appendChild(aviso);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = function (n) { return (form[n].value || '').trim(); };
+      var atividades = $$('input[name="atividade"]:checked', form).map(function (i) { return i.getAttribute('data-nome').toLowerCase(); });
+      var insuflavel = form.insuflavel.value ? form.insuflavel.selectedOptions[0].textContent : '';
+      if (!v('data') && !v('local') && !v('criancas') && !atividades.length && !insuflavel && !v('notas')) {
+        aviso.textContent = 'Diga-nos pelo menos a data, o local ou quantas crianças.'; aviso.hidden = false;
+        form.data.focus(); return;
+      }
+      aviso.hidden = true;
+      var linhas = ['Olá! Gostava de pedir um orçamento à Mundo das Cores.'];
+      if (v('data')) linhas.push('• Data: ' + v('data').split('-').reverse().join('/'));
+      if (v('local')) linhas.push('• Local: ' + v('local'));
+      if (v('criancas')) linhas.push('• Crianças: ' + v('criancas'));
+      if (v('horas')) linhas.push('• Duração: ' + v('horas'));
+      if (v('tema')) linhas.push('• Tema: ' + v('tema'));
+      if (v('crianca')) linhas.push('• Nome da criança: ' + v('crianca'));
+      if (atividades.length) linhas.push('• Atividades: ' + atividades.join(', '));
+      if (insuflavel) linhas.push('• Insuflável: ' + insuflavel);
+      if (v('notas')) linhas.push('• ' + v('notas'));
+      if (v('nome')) linhas.push('O meu nome é ' + v('nome') + '.');
+      var destino = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(linhas.join('\n'));
+      var w = window.open(destino, '_blank', 'noopener');
+      if (!w) location.href = destino;
+    });
+  }
+
+  /* ——— o vídeo da capa: só depois do «load» (o poster é o que se vê primeiro), só a tocar quando está à vista,
+     parado para quem pediu menos movimento ——— */
+  function ligarVideos() {
+    if (menosMovimento) return;
+    $$('video[data-video]').forEach(function (v) {
+      v.preload = 'auto';
+      v.addEventListener('playing', function () { v.classList.add('a-tocar'); });
+      var tocar = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) tocar(); else v.pause(); }); }).observe(v);
+      } else tocar();
+    });
+  }
+  if (doc.readyState === 'complete') setTimeout(ligarVideos, 150);
+  else window.addEventListener('load', function () { setTimeout(ligarVideos, 150); });
+
+  /* ——— fixos em baixo (a barrinha das propostas): saem quando a última linha do rodapé lhes chega ——— */
+  var fixos = $$('[data-fixo]'), fimRodape = $('[data-rodape-fim]');
+  function aoRolar() {
+    estadoCabecalho();
+    if (!fimRodape || !fixos.length) return;
+    var r = fimRodape.getBoundingClientRect();
+    fixos.forEach(function (f) {
+      var baixo = parseFloat(getComputedStyle(f).bottom) || 0;
+      var topoDescanso = window.innerHeight - f.offsetHeight - baixo;
+      var fr = f.getBoundingClientRect();
+      var tapa = r.top < topoDescanso + f.offsetHeight && r.bottom > topoDescanso && r.left < fr.right && r.right > fr.left;
+      f.classList.toggle('no-fim', tapa);
+    });
+  }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  window.addEventListener('resize', aoRolar);
+  if ('ResizeObserver' in window) new ResizeObserver(aoRolar).observe(doc.body);
+  aoRolar();
+})();

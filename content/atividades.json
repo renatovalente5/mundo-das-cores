@@ -1,0 +1,158 @@
+{
+  "_fonte": "A lista que a marca manda a quem pede orçamento (Instagram Direct, 15 dez 2026) e os panfletos dos destaques. Sem nomes de personagens com licença.",
+  "grupos": [
+    {
+      "id": "pack",
+      "nome": "Pack festa",
+      "frase": "O essencial de uma festa: pinturas faciais, balões e jogos.",
+      "fotos": [
+        "pintura-rosa",
+        "balao-flor"
+      ],
+      "itens": [
+        "Pinturas faciais",
+        "Modelagem de balões",
+        "Jogos"
+      ]
+    },
+    {
+      "id": "pinturas",
+      "nome": "Pinturas e glitter",
+      "frase": "Pinturas no rosto e no braço, e tatuagens de glitter que duram o dia todo.",
+      "fotos": [
+        "pintura-medusa",
+        "glitter-pincel",
+        "rosto-perfil"
+      ],
+      "itens": [
+        "Pinturas faciais neon",
+        "Pinturas faciais com stencil",
+        "Glitter party",
+        "Bar de glitter",
+        "Tatuagens de glitter"
+      ]
+    },
+    {
+      "id": "ateliers",
+      "nome": "Ateliers",
+      "frase": "Mãos na massa: cada criança faz e leva para casa.",
+      "fotos": [
+        "atelier-slime",
+        "atelier-pizza",
+        "atelier-ciencia"
+      ],
+      "itens": [
+        "Atelier de slime",
+        "Atelier de experiências",
+        "Atelier de trabalhos manuais",
+        "Vamos fazer uma pizza?",
+        "Pinta um quadro",
+        "Faz o teu saco ou estojo",
+        "Jardinagem"
+      ]
+    },
+    {
+      "id": "temas",
+      "nome": "Dias temáticos",
+      "frase": "Uma festa inteira à volta de um tema.",
+      "fotos": [
+        "palhaca",
+        "rosto-tigres"
+      ],
+      "itens": [
+        "Dia de princesa",
+        "Dia de spa",
+        "Hora do conto",
+        "Palhaço",
+        "Faz o teu totó",
+        "Tererés",
+        "Penteados inspirados em personagens"
+      ]
+    },
+    {
+      "id": "jogos",
+      "nome": "Jogos e surpresas",
+      "frase": "Jogos para todos, e um brinquedo para levar para casa.",
+      "fotos": [
+        "baloes-animadora"
+      ],
+      "itens": [
+        "Caça ao tesouro",
+        "Jogos de água",
+        "Apanha a surpresa",
+        "Jogo da garrafa com prémio"
+      ]
+    },
+    {
+      "id": "extras",
+      "nome": "Extras",
+      "frase": "Para juntar à animação.",
+      "fotos": [
+        "pipocas-equipa",
+        "algodao",
+        "decoracao-coluna"
+      ],
+      "itens": [
+        "Insufláveis",
+        "Mascotes e personagens",
+        "Decoração de festa",
+        "Lembranças",
+        "Babysitter",
+        "Máquinas de pipocas e de algodão doce",
+        "Fatos a condizer com o tema"
+      ]
+    }
+  ],
+  "servicos": [
+    {
+      "id": "pinturas",
+      "nome": "Pinturas faciais",
+      "frase": "No rosto ou no braço, com neon, stencil e glitter.",
+      "foto": "pintura-medusa",
+      "destino": "/animacao/#pinturas"
+    },
+    {
+      "id": "baloes",
+      "nome": "Modelagem de balões",
+      "frase": "Feitos na hora, para levar para casa.",
+      "foto": "balao-flor",
+      "destino": "/animacao/#pack"
+    },
+    {
+      "id": "insuflaveis",
+      "nome": "Insufláveis",
+      "frase": "Para saltar, escorregar e, no verão, molhar.",
+      "foto": "castelo-kit",
+      "destino": "/insuflaveis/"
+    },
+    {
+      "id": "ateliers",
+      "nome": "Ateliers",
+      "frase": "Slime, experiências, pizza e trabalhos manuais.",
+      "foto": "atelier-slime",
+      "destino": "/animacao/#ateliers"
+    },
+    {
+      "id": "temas",
+      "nome": "Dias temáticos",
+      "frase": "Princesas, spa, palhaço e hora do conto.",
+      "foto": "palhaca",
+      "destino": "/animacao/#temas"
+    },
+    {
+      "id": "extras",
+      "nome": "Pipocas e algodão doce",
+      "frase": "E ainda mascotes, decoração e lembranças.",
+      "foto": "pipocas",
+      "destino": "/animacao/#extras"
+    }
+  ],
+  "eventos": {
+    "nome": "Feiras, escolas e eventos",
+    "frase": "Também levamos a banca das pinturas e os insufláveis a feiras, escolas, batizados e casamentos.",
+    "fotos": [
+      "banca",
+      "castelo-kit"
+    ]
+  }
+}

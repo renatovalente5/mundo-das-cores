@@ -1,0 +1,123 @@
+# A PRÉ-VISUALIZAÇÃO do site da Mundo das Cores, num Worker da Cloudflare só de ficheiros (mundo-das-cores-site):
+# nenhum site fica no GitHub Pages (regra de 14 dez 2026). O endereço (workers.dev, na raiz) está na variável SITE_URL.
+#
+# Cada envio para a main constrói as três propostas de desenho (A «Borboleta» na raiz, B «Aguarela» e C «Recreio» em
+# /propostas/b/ e /propostas/c/), sempre com noindex. Os ícones e as imagens de partilha já vão feitos no repositório
+# (assets/marca/).
+#
+# DOIS JOBS: o «construir» (sem segredos: constrói, testa e embrulha a _site num artefacto) e o «publicar» (só ele
+# tem o token: sem checkout, confere o embrulho, escreve a configuração do wrangler aqui e publica).
+# Enquanto o repositório não tiver o segredo CLOUDFLARE_API_TOKEN, o «publicar» só avisa (o site publica-se do Mac com
+# o wrangler) em vez de falhar a cada envio.
+name: Pré-visualização
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pre-visualizacao
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Construir as três propostas
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -euo pipefail
+          test -n "${SITE_URL:-}" || { echo "::error title=Publicação::Falta a variável SITE_URL do repositório."; exit 1; }
+          sh scripts/construir.sh "" "$SITE_URL"
+      - name: Testar
+        run: node scripts/testar.mjs _site
+      - name: Conferir o que sai
+        run: |
+          set -euo pipefail
+          for f in _site/index.html _site/404.html _site/propostas/b/index.html _site/propostas/c/index.html; do
+            test -f "$f" || { echo "FALTA $f"; exit 1; }
+          done
+          grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }
+          echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
+      - name: Preparar para a Cloudflare
+        run: bash scripts/preparar-cloudflare.sh _site
+      - name: Embrulhar o site
+        run: tar -czf site.tgz -C _site .
+      - name: Guardar o site construído
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: site
+          path: site.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Há chave da Cloudflare?
+        id: chave
+        env:
+          TEM_CHAVE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          if [ "$TEM_CHAVE" = "true" ]; then echo "sim=1" >> "$GITHUB_OUTPUT"
+          else echo "::warning title=Publicação::Falta o segredo CLOUDFLARE_API_TOKEN: não publiquei (publica-se do Mac com o wrangler)."; fi
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.chave.outputs.sim == '1'
+        with:
+          node-version: 22
+      - name: Buscar o site construído
+        if: steps.chave.outputs.sim == '1'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+      - name: Preparar o site
+        if: steps.chave.outputs.sim == '1'
+        run: |
+          set -euo pipefail
+          test "$(ls -A)" = "site.tgz" || { echo "o artefacto traz mais do que o site.tgz: $(ls -A | tr '\n' ' ')"; exit 1; }
+          tar -tzf site.tgz > nomes.txt
+          tar -tvzf site.tgz > tipos.txt
+          if grep -Eq '(^/|(^|/)\.\.(/|$))' nomes.txt; then echo "caminhos proibidos no embrulho"; exit 1; fi
+          if grep -Evq '^[-d]' tipos.txt; then echo "ligações ou ficheiros especiais no embrulho"; grep -Ev '^[-d]' tipos.txt; exit 1; fi
+          rm nomes.txt tipos.txt
+          mkdir _site && tar -xzf site.tgz -C _site && rm site.tgz
+          test -f _site/index.html  || { echo "FALTA _site/index.html"; exit 1; }
+          test -f _site/404.html    || { echo "FALTA _site/404.html"; exit 1; }
+          test -f _site/_redirects  || { echo "FALTA _site/_redirects"; exit 1; }
+          test -z "$(find _site -name '*.md')" || { echo ".md NÃO devia ser publicado"; exit 1; }
+          for x in .git .github scripts src content node_modules wrangler.json wrangler.jsonc wrangler.toml .dev.vars .env; do
+            test ! -e "_site/$x" || { echo "$x NÃO devia ser publicado"; exit 1; }
+          done
+          cat > wrangler.json <<JSON
+          {
+            "name": "mundo-das-cores-site",
+            "compatibility_date": "2026-12-01",
+            "assets": { "directory": "./_site", "html_handling": "none", "not_found_handling": "404-page" },
+            "workers_dev": true,
+            "preview_urls": false
+          }
+          JSON
+          cat wrangler.json
+          echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
+      - name: Publicar na Cloudflare
+        if: steps.chave.outputs.sim == '1'
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.145.0'
+          command: deploy --config wrangler.json

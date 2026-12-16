@@ -1,0 +1,8 @@
+/* Letras livres (SIL Open Font License), alojadas no site, só o alfabeto latino.
+   A «Borboleta»: Outfit · B «Aguarela»: Fredoka + Nunito · C «Recreio»: Bricolage Grotesque + Figtree.
+   O logótipo é desenho (assets/marca/*.svg): as letras dele (Pinyon Script) não entram no texto. */
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(outfit.woff2) format('woff2'); }
+@font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(fredoka.woff2) format('woff2'); }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url(nunito.woff2) format('woff2'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(bricolage.woff2) format('woff2'); }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 300 900; font-display: swap; src: url(figtree.woff2) format('woff2'); }

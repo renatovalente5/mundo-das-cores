@@ -1,0 +1,89 @@
+{
+ "_fonte": "As publicações de cada insuflável no Instagram (2023–2026). Os nomes são descrições (a marca não lhes dá nome). Todos se alugam com ou sem animação (publicações de 2023 e 2024).",
+ "tipos": [
+  {
+   "id": "saltar",
+   "nome": "Para saltar"
+  },
+  {
+   "id": "agua",
+   "nome": "Aquáticos"
+  },
+  {
+   "id": "touro",
+   "nome": "Touro mecânico"
+  }
+ ],
+ "modelos": [
+  {
+   "id": "torres",
+   "nome": "Castelo das torres",
+   "tipo": "saltar",
+   "foto": "ins-torres",
+   "frase": "Colorido e gigante, com escorrega."
+  },
+  {
+   "id": "lona",
+   "nome": "Insuflável de lona",
+   "tipo": "saltar",
+   "foto": "ins-lona",
+   "frase": "Com trampolim e escorrega, para mais crianças."
+  },
+  {
+   "id": "pequeno",
+   "nome": "Castelo pequeno",
+   "tipo": "saltar",
+   "foto": "ins-pequeno",
+   "frase": "Para dentro ou fora de casa, em espaços mais pequenos."
+  },
+  {
+   "id": "tigre",
+   "nome": "Tigre",
+   "tipo": "saltar",
+   "foto": "ins-tigre",
+   "frase": "Entra-se pela boca do tigre."
+  },
+  {
+   "id": "escorrega",
+   "nome": "Escorrega grande",
+   "tipo": "saltar",
+   "foto": "ins-escorrega",
+   "frase": "Vermelho, amarelo e azul, com um escorrega alto."
+  },
+  {
+   "id": "arco-iris",
+   "nome": "Castelo com arco-íris",
+   "tipo": "saltar",
+   "foto": "ins-arco-iris",
+   "frase": "Torres e um escorrega com arco-íris."
+  },
+  {
+   "id": "aquatico-grande",
+   "nome": "Aquático grande",
+   "tipo": "agua",
+   "foto": "ins-parede",
+   "frase": "Parede de escalada, escorrega e piscina."
+  },
+  {
+   "id": "aquatico",
+   "nome": "Aquático com piscina",
+   "tipo": "agua",
+   "foto": "ins-aquatico",
+   "frase": "Escorrega, piscina e alvos de água."
+  },
+  {
+   "id": "tubarao",
+   "nome": "Tubarão",
+   "tipo": "agua",
+   "foto": "ins-tubarao",
+   "frase": "Escorrega aquático com um tubarão."
+  },
+  {
+   "id": "touro",
+   "nome": "Touro mecânico",
+   "tipo": "touro",
+   "foto": "ins-touro",
+   "frase": "Com colchão insuflável à volta."
+  }
+ ]
+}

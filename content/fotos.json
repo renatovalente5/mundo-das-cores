@@ -1,0 +1,442 @@
+{
+ "pintura-medusa": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.45,
+  "alt": "Medusa cor-de-rosa pintada num braço"
+ },
+ "pintura-rosa": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.4,
+  "alt": "Rosa azul pintada num braço, por cima do caderno dos desenhos"
+ },
+ "pintura-borboleta": {
+  "w": 1080,
+  "h": 1080,
+  "larguras": [
+   400,
+   800,
+   1080
+  ],
+  "fx": 0.5,
+  "fy": 0.45,
+  "alt": "Borboleta pintada num braço, ao lado das tintas"
+ },
+ "pintura-flores": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.45,
+  "alt": "Flores pintadas na mão e no braço"
+ },
+ "pintura-ornamento": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.45,
+  "alt": "Desenho branco com uma flor pintado num braço"
+ },
+ "pintura-cerejas": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Cerejas pintadas em dois braços"
+ },
+ "rosto-flor": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.4,
+  "alt": "Rosto de uma mulher com flores pintadas à volta do olho"
+ },
+ "rosto-perfil": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.6,
+  "fy": 0.45,
+  "alt": "Flores azuis pintadas no rosto de uma mulher, com um insuflável ao fundo"
+ },
+ "rosto-tigres": {
+  "w": 1080,
+  "h": 1344,
+  "larguras": [
+   400,
+   800,
+   1080
+  ],
+  "fx": 0.5,
+  "fy": 0.4,
+  "alt": "Duas animadoras com a cara pintada de tigre"
+ },
+ "balao-flor": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.45,
+  "alt": "Flor feita com um balão cor-de-rosa"
+ },
+ "baloes-animadora": {
+  "w": 763,
+  "h": 1267,
+  "larguras": [
+   400,
+   763
+  ],
+  "fx": 0.55,
+  "fy": 0.5,
+  "alt": "Animadora de saia de tule colorida a fazer balões"
+ },
+ "decoracao-coluna": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Coluna de balões cor de laranja e vermelhos à entrada de uma sala"
+ },
+ "decoracao-cortina": {
+  "w": 1080,
+  "h": 1536,
+  "larguras": [
+   400,
+   800,
+   1080
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Cortina de fitas brilhantes com um arco de balões coloridos"
+ },
+ "atelier-pizza": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Mãos a pôr queijo em pizzas no atelier de pizza"
+ },
+ "atelier-slime": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Mãos com slime azul no atelier de slime"
+ },
+ "atelier-ciencia": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Mãos de luvas azuis numa experiência do atelier de ciência"
+ },
+ "atelier-pedras": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.55,
+  "alt": "Pedras pintadas a secar numa mesa"
+ },
+ "atelier-letra": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.4,
+  "fy": 0.5,
+  "alt": "Letra S de madeira pintada de vermelho com pintas pretas"
+ },
+ "glitter-braco": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Glitter azul e verde num braço"
+ },
+ "glitter-stencil": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.45,
+  "fy": 0.5,
+  "alt": "Tatuagem de glitter com os moldes da Mundo das Cores ao lado"
+ },
+ "glitter-pincel": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Pincel a pôr glitter cor-de-rosa num braço"
+ },
+ "pipocas-equipa": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.55,
+  "alt": "Duas animadoras ao lado da máquina de pipocas"
+ },
+ "algodao": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Algodão doce a ser feito na máquina"
+ },
+ "pipocas": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.45,
+  "fy": 0.5,
+  "alt": "Carrinho vermelho das pipocas"
+ },
+ "palhaca": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.4,
+  "alt": "Animadora vestida de palhaça, com um laço às pintas"
+ },
+ "banca": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "A banca das pinturas faciais com o quadro das atividades"
+ },
+ "castelo-kit": {
+  "w": 1200,
+  "h": 2133,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Castelo insuflável e a mesa das pinturas faciais à frente"
+ },
+ "ins-torres": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.55,
+  "alt": "Insuflável colorido com torres"
+ },
+ "ins-lona": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Insuflável de lona com escorrega e trampolim"
+ },
+ "ins-pequeno": {
+  "w": 842,
+  "h": 804,
+  "larguras": [
+   400,
+   800,
+   842
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Insuflável pequeno com escorrega, numa sala"
+ },
+ "ins-tigre": {
+  "w": 1024,
+  "h": 1024,
+  "larguras": [
+   400,
+   800,
+   1024
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Insuflável com a cara de um tigre à entrada"
+ },
+ "ins-escorrega": {
+  "w": 656,
+  "h": 656,
+  "larguras": [
+   400,
+   656
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Escorrega insuflável vermelho, amarelo e azul"
+ },
+ "ins-arco-iris": {
+  "w": 456,
+  "h": 321,
+  "larguras": [
+   400,
+   456
+  ],
+  "fx": 0.5,
+  "fy": 0.5,
+  "alt": "Insuflável com torres e um escorrega com arco-íris"
+ },
+ "ins-parede": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.6,
+  "fy": 0.5,
+  "alt": "Insuflável aquático grande com parede de escalada e escorrega"
+ },
+ "ins-aquatico": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.55,
+  "alt": "Insuflável aquático com escorrega e piscina"
+ },
+ "ins-tubarao": {
+  "w": 1200,
+  "h": 1200,
+  "larguras": [
+   400,
+   800,
+   1200
+  ],
+  "fx": 0.5,
+  "fy": 0.55,
+  "alt": "Insuflável aquático com um tubarão no escorrega"
+ },
+ "ins-touro": {
+  "w": 624,
+  "h": 624,
+  "larguras": [
+   400,
+   624
+  ],
+  "fx": 0.5,
+  "fy": 0.45,
+  "alt": "Touro mecânico num colchão insuflável azul"
+ }
+}
