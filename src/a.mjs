@@ -2,7 +2,7 @@
 // as letras do logótipo, nas cores dele), a capa com o vídeo a ecrã inteiro e o título em baixo à esquerda, e por
 // baixo filas que deslizam, cartões de cantos redondos e as quatro cores das asas só em fundos suaves.
 // Letra: Outfit (títulos e texto).
-import { livroReclamacoes } from '../legal-comum/index.mjs';
+import { livroReclamacoes, notaChamada } from '../legal-comum/index.mjs';
 import { ANO, MARCA, SERVICOS, GRUPOS, EVENTOS, MODELOS, TIPOS, TESTEMUNHOS, esc, url, icone, foto, videoCapa, marcaImg, waUrl, WA_GERAL, telHref, telLegivel, FORA } from './util.mjs';
 import { PAGINAS, FACTOS, MENU, CANAIS, canalHtml, identificacaoLinha, formOrcamento, ERRO, zonaTexto } from './conteudo.mjs';
 import { paginas } from './paginas.mjs';
@@ -22,7 +22,7 @@ function cabecalho(pg) {
   <div class="menu" id="menu" data-menu hidden>
     <nav class="menu__nav" aria-label="Menu">${MENU().map((l) => `<a href="${l.href}"${atual(pg, l.id)}>${esc(l.t)}</a>`).join('')}</nav>
     <a class="botao menu__pedir" href="${url('/orcamento/')}">Pedir orçamento</a>
-    <div class="menu__contactos"><a href="${waUrl(WA_GERAL)}" ${FORA}>${icone('whatsapp')}<span>WhatsApp</span></a><a href="${telHref()}">${icone('telefone')}<span>${esc(telLegivel())}</span></a></div>
+    <div class="menu__contactos"><a href="${waUrl(WA_GERAL)}" ${FORA}>${icone('whatsapp')}<span>WhatsApp</span></a><span class="menu__tel"><a href="${telHref()}">${icone('telefone')}<span>${esc(telLegivel())}</span></a><small>${esc(notaChamada(MARCA.telefone))}</small></span></div>
   </div>
 </header>`;
 }
@@ -38,7 +38,7 @@ function rodape() {
       <ul>${MENU().map((l) => `<li><a href="${l.href}">${esc(l.t)}</a></li>`).join('')}</ul>
     </nav>
     <nav class="rodape__col" aria-labelledby="r-falar"><h2 id="r-falar">Falar connosco</h2>
-      <ul><li><a href="${url('/orcamento/')}">Pedir orçamento</a></li><li><a href="${waUrl(WA_GERAL)}" ${FORA}>WhatsApp</a></li><li><a href="${telHref()}">${esc(telLegivel())}</a></li></ul>
+      <ul><li><a href="${url('/orcamento/')}">Pedir orçamento</a></li><li><a href="${waUrl(WA_GERAL)}" ${FORA}>WhatsApp</a></li><li><a href="${telHref()}">${esc(telLegivel())}</a><small>${esc(notaChamada(MARCA.telefone))}</small></li></ul>
     </nav>
   </div>
   <div class="rodape__base" data-rodape-fim>
@@ -164,7 +164,7 @@ ${convite()}`;
 const orcamento = () => `<div class="pagina pagina--estreita">
   ${cabPagina(PAGINAS.orcamento)}
   <div class="pedido-caixa">${formOrcamento()}</div>
-  <p class="nota-pagina">Prefere falar? <a href="${telHref()}">${esc(telLegivel())}</a> ou <a href="${waUrl(WA_GERAL)}" ${FORA}>WhatsApp</a>.</p>
+  <p class="nota-pagina">Prefere falar? <a href="${telHref()}">${esc(telLegivel())}</a> (${esc(notaChamada(MARCA.telefone).toLowerCase())}) ou <a href="${waUrl(WA_GERAL)}" ${FORA}>WhatsApp</a>.</p>
 </div>`;
 
 const contactos = () => `<div class="pagina pagina--estreita">

@@ -71,6 +71,7 @@
 .v-b .menu__pedir { margin-top: 22px; width: 100%; }
 .v-b .menu__tel { margin-top: 14px; text-align: center; }
 .v-b .menu__tel a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--roxo); font-weight: 800; text-decoration: none; }
+.v-b .menu__tel small { display: block; color: var(--suave); font-size: 13px; line-height: 1.3; }
 
 /* ——— a capa: o vídeo a ecrã inteiro, o título ao centro e a onda em baixo ——— */
 .v-b .capa { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; overflow: hidden; background: #4b3560; }
@@ -179,6 +180,11 @@
 .v-b .rodape__contactos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; }
 .v-b .rodape__contactos a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: #fff; text-decoration: none; font-weight: 700; }
 .v-b .rodape__contactos a:hover span { text-decoration: underline; }
+.v-b .rodape__contactos a span { text-align: left; line-height: 1.2; }
+/* no telemóvel o telefone, com a nota por baixo, vai para a linha de baixo e o WhatsApp e o Instagram ficam juntos em cima:
+   as mesmas duas linhas de antes (a página inicial tem de ficar abaixo dos 3500 px) */
+@media (max-width: 560px) { .v-b .rodape__contactos a:nth-child(2) { order: 1; } }
+.v-b .rodape__contactos small { display: block; font-size: 12px; font-weight: 500; line-height: 1.3; opacity: .85; }
 .v-b .rodape__base { max-width: var(--largura); margin: 0 auto; padding: 16px var(--margem) calc(16px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; border-top: 1px solid rgb(255 255 255 / .2); font-size: 14px; color: rgb(255 255 255 / .82); }
 .v-b .rodape__legais { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
 .v-b .rodape__legais a { display: inline-flex; align-items: center; min-height: 36px; color: inherit; text-decoration: none; }

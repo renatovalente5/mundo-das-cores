@@ -38,7 +38,7 @@ function rodape() {
       <a href="${url('/')}" aria-label="${esc(MARCA.nome)} — início">${marcaImg('logotipo-branco', { classe: 'rodape__logo', altura: 104 })}</a>
     </div>
     <nav class="rodape__col" aria-labelledby="r-paginas"><h2 id="r-paginas">Páginas</h2><ul class="rodape__lista">${MENU().map((l) => `<li><a href="${l.href}">${esc(l.t)}</a></li>`).join('')}<li><a href="${url('/orcamento/')}">Pedir orçamento</a></li></ul></nav>
-    <div class="rodape__col"><h2>Contactos</h2><ul class="rodape__lista"><li><a href="${waUrl(WA_GERAL)}" ${FORA}>WhatsApp</a></li><li><a href="${telHref()}">${esc(telLegivel())}</a></li><li><a href="mailto:${esc(MARCA.email)}">Email</a></li><li><a href="https://www.instagram.com/${MARCA.instagram}/" ${FORA}>Instagram</a></li></ul></div>
+    <div class="rodape__col"><h2>Contactos</h2><ul class="rodape__lista"><li><a href="${waUrl(WA_GERAL)}" ${FORA}>WhatsApp</a></li><li><a href="${telHref()}">${esc(telLegivel())}</a><small>${esc(notaChamada(MARCA.telefone))}</small></li><li><a href="mailto:${esc(MARCA.email)}">Email</a></li><li><a href="https://www.instagram.com/${MARCA.instagram}/" ${FORA}>Instagram</a></li></ul></div>
   </div>
   <div class="rodape__base" data-rodape-fim>
     <span class="rodape__copy">© ${ANO} ${esc(MARCA.nome)}</span>

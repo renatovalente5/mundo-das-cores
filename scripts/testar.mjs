@@ -1,7 +1,8 @@
 // Confere o site construído (_site/, as três propostas): ligações, âncoras e ficheiros que existem, um só <h1>, título,
 // descrição e partilha em cada página, noindex na pré-visualização, o WhatsApp sempre para o número da marca, os
 // «?insuflavel=», «?atividade=» e «?tipo=» que apontam para coisas que existem, o rodapé sem os dados da empresa, o Livro de
-// Reclamações no rodapé de todas as páginas, nada depois do rodapé, nada de «undefined» e nenhuma das frases que a lei
+// Reclamações no rodapé de todas as páginas, o custo da chamada junto de cada número e de cada ligação tel:, nada depois do
+// rodapé, nada de «undefined» e nenhuma das frases que a lei
 // proíbe (legal-comum). Corre depois de construir:  node scripts/testar.mjs [_site] [/base]
 // Com FINAL=1 também falha se ainda houver «[por confirmar: …]» (para o lançamento).
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -88,6 +89,18 @@ for (const f of paginas) {
   // texto à vista
   const texto = semScripts.replace(/<style[\s\S]*?<\/style>|<template[\s\S]*?<\/template>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
   for (const p of procurarFrasesProibidas(texto)) falha(f, `frase proibida: «${p.frase}»`);
+  // o custo da chamada (DL 59/2021, art. 3.º): junto de CADA número que se lê (a nota logo a seguir, por baixo ou entre parênteses) e
+  // de cada ligação tel: (dentro dela ou logo a seguir); o menu do telemóvel também conta, mesmo escondido até se abrir
+  const NOTA = /chamada para (a )?rede (móvel|fixa) nacional/i;
+  const numero = new RegExp(`(?<!\\d)${marca.telefone.replace(/\D/g, '').split('').join('[ .]?')}(?!\\d)`, 'g');
+  for (const m of texto.matchAll(numero)) {
+    if (!NOTA.test(texto.slice(m.index + m[0].length, m.index + m[0].length + 90))) falha(f, `o número ${m[0]} lê-se sem o custo da chamada junto`);
+  }
+  for (const m of semScripts.matchAll(/<a\b[^>]*\shref="tel:[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const dentro = m[1].replace(/<[^>]+>/g, ' ');
+    const logoDepois = semScripts.slice(m.index + m[0].length, m.index + m[0].length + 200).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!NOTA.test(dentro) && !NOTA.test(logoDepois.slice(0, 60))) falha(f, 'ligação tel: sem o custo da chamada junto');
+  }
   porConfirmar += (h.match(/class="por-confirmar"/g) || []).length;
   // o rodapé: o último elemento da página (antes da barrinha das propostas), sem NIF, morada nem firma
   const rodape = (h.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];

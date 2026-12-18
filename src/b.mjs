@@ -3,7 +3,7 @@
 // o título ao centro e uma onda em baixo; os serviços em círculos, como os destaques do Instagram; o pack festa numa
 // mancha de cor; os insufláveis em molduras de cor com filtro; as opiniões uma a uma; o rodapé roxo.
 // Letras: Fredoka (títulos) e Nunito (texto).
-import { livroReclamacoes } from '../legal-comum/index.mjs';
+import { livroReclamacoes, notaChamada } from '../legal-comum/index.mjs';
 import { ANO, MARCA, SERVICOS, GRUPOS, EVENTOS, MODELOS, TIPOS, TESTEMUNHOS, esc, url, icone, foto, videoCapa, marcaImg, waUrl, WA_GERAL, telHref, telLegivel, FORA, grupo } from './util.mjs';
 import { PAGINAS, FACTOS, MENU, CANAIS, identificacaoLinha, formOrcamento, ERRO, zonaTexto } from './conteudo.mjs';
 import { paginas } from './paginas.mjs';
@@ -27,7 +27,7 @@ function cabecalho(pg) {
   <div class="menu" id="menu" data-menu hidden>
     <nav class="menu__nav" aria-label="Menu">${m.map((l, i) => `<a class="menu__link menu__link--${cor(i)}" href="${l.href}"${atual(pg, l.id)}>${esc(l.t)}</a>`).join('')}</nav>
     <a class="botao menu__pedir" href="${url('/orcamento/')}">Pedir orçamento</a>
-    <p class="menu__tel"><a href="${telHref()}">${icone('telefone')}<span>${esc(telLegivel())}</span></a></p>
+    <p class="menu__tel"><a href="${telHref()}">${icone('telefone')}<span>${esc(telLegivel())}</span></a><small>${esc(notaChamada(MARCA.telefone))}</small></p>
   </div>
 </header>`;
 }
@@ -38,7 +38,7 @@ function rodape() {
   <div class="rodape__in">
     <a class="rodape__marca" href="${url('/')}" aria-label="${esc(MARCA.nome)} — início">${marcaImg('logotipo-branco', { classe: 'rodape__logo', altura: 110 })}</a>
     <p class="rodape__frase">${esc(MARCA.frase)}</p>
-    <p class="rodape__contactos"><a href="${waUrl(WA_GERAL)}" ${FORA}>${icone('whatsapp')}<span>WhatsApp</span></a><a href="${telHref()}">${icone('telefone')}<span>${esc(telLegivel())}</span></a><a href="https://www.instagram.com/${MARCA.instagram}/" ${FORA}>${icone('instagram')}<span>Instagram</span></a></p>
+    <p class="rodape__contactos"><a href="${waUrl(WA_GERAL)}" ${FORA}>${icone('whatsapp')}<span>WhatsApp</span></a><a href="${telHref()}">${icone('telefone')}<span>${esc(telLegivel())}<small>${esc(notaChamada(MARCA.telefone))}</small></span></a><a href="https://www.instagram.com/${MARCA.instagram}/" ${FORA}>${icone('instagram')}<span>Instagram</span></a></p>
   </div>
   <div class="rodape__base" data-rodape-fim>
     <span class="rodape__copy">© ${ANO} ${esc(MARCA.nome)}</span>
@@ -171,7 +171,7 @@ ${convite()}`;
 const orcamento = () => `${cabPagina(PAGINAS.orcamento, 3)}
 <div class="pagina pagina--estreita">
   <div class="pedido-folha">${formOrcamento()}</div>
-  <p class="frase-centro">Prefere ligar? <a href="${telHref()}">${esc(telLegivel())}</a></p>
+  <p class="frase-centro">Prefere ligar? <a href="${telHref()}">${esc(telLegivel())}</a> (${esc(notaChamada(MARCA.telefone).toLowerCase())})</p>
 </div>`;
 
 const contactos = () => `${cabPagina(PAGINAS.contactos, 1)}
