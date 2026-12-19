@@ -31,6 +31,37 @@
   var cab = $('[data-cabecalho]');
   function estadoCabecalho() { if (cab) cab.classList.toggle('rolado', window.scrollY > 8); }
 
+  /* ——— as coisas aparecem quando chegam ao ecrã (19 dez; só a D as marca): data-r (cada uma por si), data-r-grelha
+     (cada filho por si), data-r-fila (os filhos todos, um a um). A classe «revelar» vem do <head>, para nada piscar;
+     sem IntersectionObserver, com menos movimento ou se este ficheiro tardar mais de 3 s, fica tudo à vista. As que
+     chegam juntas aparecem por ordem (de cima para baixo, da esquerda para a direita), umas atrás das outras. ——— */
+  window.mcRevela = true;
+  var porRevelar = [], vigia = null;
+  function revelar(el, atraso) { el.style.setProperty('--atraso', atraso + 'ms'); el.classList.add('visto'); }
+  if (html.classList.contains('revelar')) {
+    porRevelar = $$('[data-r], [data-r-grelha] > *, [data-r-fila]');
+    if (menosMovimento || !('IntersectionObserver' in window) || !porRevelar.length) { html.classList.remove('revelar'); porRevelar = []; }
+    else {
+      $$('[data-r-fila]').forEach(function (f) { Array.prototype.forEach.call(f.children, function (c, i) { c.style.setProperty('--i', String(Math.min(i, 7))); }); });
+      vigia = new IntersectionObserver(function (es) {
+        es.filter(function (e) { return e.isIntersecting; })
+          .sort(function (a, b) { var ra = a.boundingClientRect, rb = b.boundingClientRect; return Math.abs(ra.top - rb.top) > 12 ? ra.top - rb.top : ra.left - rb.left; })
+          .forEach(function (e, k) { revelar(e.target, Math.min(k, 6) * 90); vigia.unobserve(e.target); });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      porRevelar.forEach(function (el) { vigia.observe(el); });
+    }
+  }
+  /* no fim da página (ou numa página que nem chega a rolar) o que ainda falta aparece já: a vigia só vê o que passa
+     acima dos últimos 10% do ecrã. Só depois da primeira volta da vigia (900 ms): antes disso apareciam sem a ordem e,
+     se a página ainda não se tivesse visto, sem a animação. */
+  var fimLigado = false;
+  function revelarNoFim() {
+    if (!fimLigado || !porRevelar.length || window.scrollY + window.innerHeight < doc.documentElement.scrollHeight - 40) return;
+    porRevelar.forEach(function (el) { if (!el.classList.contains('visto')) revelar(el, 0); });
+    porRevelar = []; if (vigia) vigia.disconnect();
+  }
+  if (porRevelar.length) setTimeout(function () { fimLigado = true; revelarNoFim(); }, 900);
+
   /* ——— filas que deslizam (setas no computador; o dedo no telemóvel) ——— */
   $$('[data-fila]').forEach(function (fila) {
     var lista = $('[data-fila-lista]', fila), ant = $('[data-fila-ant]', fila), seg = $('[data-fila-seg]', fila);
@@ -125,6 +156,7 @@
   var fixos = $$('[data-fixo]'), fimRodape = $('[data-rodape-fim]');
   function aoRolar() {
     estadoCabecalho();
+    revelarNoFim();
     if (!fimRodape || !fixos.length) return;
     var r = fimRodape.getBoundingClientRect();
     fixos.forEach(function (f) {
@@ -139,4 +171,7 @@
   window.addEventListener('resize', aoRolar);
   if ('ResizeObserver' in window) new ResizeObserver(aoRolar).observe(doc.body);
   aoRolar();
+  /* as transições do cabeçalho (o logótipo que encolhe) só ligam depois de a página se ver como está: aberta a meio,
+     não encolhe à vista */
+  if (cab && window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(function () { cab.classList.add('pronto'); }); });
 })();

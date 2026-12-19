@@ -46,10 +46,14 @@
 .v-d .topo__nav a, .v-d .topo__dir > a:not(.botao) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--roxo); font-weight: 700; font-size: 16px; text-decoration: none; }
 .v-d .topo__nav a:hover, .v-d .topo__dir > a:not(.botao):hover { text-decoration: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .v-d .topo__nav a[aria-current="page"], .v-d .topo__dir > a[aria-current="page"]:not(.botao) { text-decoration: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.v-d .topo__marca { grid-area: marca; display: block; }
-.v-d .topo__logo { height: 64px; width: auto; }
-.v-d .topo--capa:not(.rolado) .topo__logo--cor, .v-d.menu-aberto .topo__logo--branco, .v-d .topo--capa.rolado .topo__logo--branco { display: none; }
-.v-d.menu-aberto .topo__logo--cor, .v-d.menu-aberto .topo--capa:not(.rolado) .topo__logo--cor { display: block; } /* com o menu aberto por cima do vídeo, o fundo é papel: logótipo de cor */
+.v-d .topo__marca { grid-area: marca; display: grid; }
+/* os dois logótipos da capa no mesmo sítio, um por cima do outro: trocam-se a desvanecer (com display: none a troca era
+   seca, e o que aparecia já vinha pequeno, sem encolher devagar) */
+.v-d .topo__logo { grid-area: 1 / 1; height: 64px; width: auto; }
+.v-d .topo__logo--branco, .v-d .topo--capa:not(.rolado) .topo__logo--cor { opacity: 0; visibility: hidden; }
+.v-d .topo--capa:not(.rolado) .topo__logo--branco { opacity: 1; visibility: visible; }
+.v-d.menu-aberto .topo .topo__logo--cor { opacity: 1; visibility: visible; } /* com o menu aberto por cima do vídeo, o fundo é papel: logótipo de cor */
+.v-d.menu-aberto .topo .topo__logo--branco { opacity: 0; visibility: hidden; }
 .v-d .topo--capa:not(.rolado) .topo__nav a, .v-d .topo--capa:not(.rolado) .topo__dir > a:not(.botao), .v-d .topo--capa:not(.rolado) .topo__menu, .v-d .topo--capa:not(.rolado) .topo__wa { color: #fff; }
 .v-d .topo--capa:not(.rolado) .topo__dir .botao { background: #fff; color: var(--roxo); box-shadow: 0 4px 0 rgb(0 0 0 / .18); }
 .v-d.menu-aberto .topo .topo__menu, .v-d.menu-aberto .topo .topo__wa { color: var(--roxo) !important; }
@@ -147,7 +151,7 @@
 
 /* o convite, com uma mancha atrás do título */
 .v-d .convite { position: relative; isolation: isolate; max-width: 760px; margin: var(--espaco) auto 0; padding: 24px var(--margem) 0; text-align: center; }
-.v-d .convite__mancha { position: absolute; z-index: -1; left: 50%; top: 0; width: min(560px, 100%); height: 220px; transform: translateX(-50%); background: radial-gradient(45% 55% at 30% 45%, rgb(253 175 223 / .55), rgb(253 175 223 / 0) 70%), radial-gradient(40% 50% at 70% 55%, rgb(152 240 244 / .55), rgb(152 240 244 / 0) 70%), radial-gradient(30% 40% at 55% 25%, rgb(240 201 146 / .45), rgb(240 201 146 / 0) 70%); filter: blur(6px); }
+.v-d .convite__mancha { position: absolute; z-index: -1; left: 0; right: 0; top: 0; margin: 0 auto; width: min(560px, 100%); height: 220px; background: radial-gradient(45% 55% at 30% 45%, rgb(253 175 223 / .55), rgb(253 175 223 / 0) 70%), radial-gradient(40% 50% at 70% 55%, rgb(152 240 244 / .55), rgb(152 240 244 / 0) 70%), radial-gradient(30% 40% at 55% 25%, rgb(240 201 146 / .45), rgb(240 201 146 / 0) 70%); filter: blur(6px); }
 .v-d .convite h2 { font-size: clamp(32px, 4.4vw, 50px); }
 .v-d .convite > p { margin-top: 10px; font-size: 18px; color: var(--tinta); }
 .v-d .convite .acoes { justify-content: center; margin-top: 26px; }
@@ -302,4 +306,44 @@
 .v-d .capa__titulo { text-shadow: 0 2px 24px rgb(44 20 66 / .45); }
 @media (min-aspect-ratio: 1/1) {
   .v-d .capa__fundo::after { background: linear-gradient(rgb(44 20 66 / .55), rgb(44 20 66 / 0) 26%), radial-gradient(62% 55% at 50% 56%, rgb(44 20 66 / .62), rgb(44 20 66 / .2) 75%); }
+}
+
+/* ——— 19 dez (o Renato): «quero que o site seja mais animado e as coisas apareçam quando se desce na página», e o
+   logótipo «ligeiramente maior quando a página está no topo», a diminuir quando se começa a descer, «de forma fluida e
+   suave». ——— */
+/* o cabeçalho no topo: mais alto e com o logótipo maior; ao descer (a classe «rolado» vem do site.js) volta ao de antes.
+   As transições só ligam com o «pronto» (dois quadros depois de abrir), para uma página aberta a meio não encolher à
+   vista. Em todas as páginas o topo fica sem a barra, como já era na capa: a barra aparece quando se desce. */
+.v-d .topo:not(.rolado) .topo__in { height: 100px; }
+.v-d .topo:not(.rolado) .topo__logo { height: 78px; }
+.v-d:not(.menu-aberto) .topo:not(.topo--capa):not(.rolado) { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.v-d .topo.pronto { transition: background-color .45s ease, box-shadow .45s ease; }
+.v-d .topo.pronto .topo__in { transition: height .6s cubic-bezier(.22, 1, .36, 1); }
+.v-d .topo.pronto .topo__logo { transition: height .6s cubic-bezier(.22, 1, .36, 1), opacity .4s ease, visibility .4s; }
+.v-d .pagina__cab { padding-top: calc(100px + clamp(30px, 5vw, 60px)); }
+@media (max-width: 899px) {
+  .v-d .topo:not(.rolado) .topo__in { height: 80px; }
+  .v-d .topo:not(.rolado) .topo__logo { height: 64px; }
+  .v-d .topo:not(.rolado) .menu { top: 80px; }
+  .v-d .pagina__cab { padding-top: calc(80px + 34px); }
+}
+@media (prefers-reduced-motion: reduce) { .v-d .topo.pronto, .v-d .topo.pronto .topo__in, .v-d .topo.pronto .topo__logo { transition: none; } }
+
+/* as coisas aparecem quando chegam ao ecrã (as marcas vêm do d.mjs, a vigia do site.js): data-r sobe e aparece;
+   data-r-grelha, o mesmo em cada filho; data-r-fila, os filhos crescem um a um (nas filas que deslizam não podem subir:
+   a fila corta-os em baixo). Com translate e scale, não transform: as fotografias inclinadas continuam inclinadas e os
+   botões continuam a afundar. Só no ecrã e para quem não pediu menos movimento; sem JavaScript não há a classe
+   «revelar» e está tudo à vista desde o início. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .v-d.revelar [data-r], .v-d.revelar [data-r-grelha] > * {
+    transition: opacity .8s cubic-bezier(.16, 1, .3, 1) var(--atraso, 0ms), translate 1s cubic-bezier(.16, 1, .3, 1) var(--atraso, 0ms), scale 1s cubic-bezier(.16, 1, .3, 1) var(--atraso, 0ms), transform .2s ease, box-shadow .15s ease;
+  }
+  .v-d.revelar [data-r]:not(.visto), .v-d.revelar [data-r-grelha] > :not(.visto) { opacity: 0; translate: 0 32px; }
+  .v-d.revelar [data-r-grelha] > :not(.visto) { scale: .96; }
+  .v-d.revelar [data-r-fila] > * {
+    transition: opacity .6s ease calc(var(--atraso, 0ms) + var(--i, 0) * 80ms), scale .85s cubic-bezier(.34, 1.4, .64, 1) calc(var(--atraso, 0ms) + var(--i, 0) * 80ms), transform .2s ease;
+  }
+  .v-d.revelar [data-r-fila]:not(.visto) > * { opacity: 0; scale: .8; }
+  .v-d.revelar [data-r="mancha"] { transition: opacity 1.2s ease var(--atraso, 0ms), scale 1.6s cubic-bezier(.16, 1, .3, 1) var(--atraso, 0ms); }
+  .v-d.revelar [data-r="mancha"]:not(.visto) { translate: none; scale: .35; }
 }

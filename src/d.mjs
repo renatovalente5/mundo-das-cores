@@ -7,6 +7,8 @@
 // Ainda a 16 dez, a marca: a página das mascotes como a dos insufláveis (só as fotografias: os nomes das personagens
 // não se escrevem em lado nenhum, nem aqui), o vídeo da capa só com pinturas e as pinturas em destaque («O nosso foco
 // grande são as pinturas coloridas. Quero dar sempre destaque a elas»): logo a seguir à capa.
+// A 19 dez, o Renato: mais animado. O que aparece quando se desce leva data-r (sobe), data-r-grelha (cada filho sobe) ou
+// data-r-fila (os filhos crescem um a um); o logótipo fica maior no topo e encolhe ao descer (no d.css).
 // Letras: Fredoka (títulos) e Nunito (texto).
 import { livroReclamacoes } from '../legal-comum/index.mjs';
 import { notaChamada } from '../legal-comum/index.mjs';
@@ -80,14 +82,14 @@ const moldura = (m, i, { frase = false } = {}) => `<li class="moldura moldura--$
   <span class="moldura__nome">${esc(m.nome)}</span>${frase ? `<span class="moldura__frase">${esc(m.frase)}</span>` : ''}
 </a></li>`;
 
-const filtros = () => `<div class="filtros" role="group" aria-label="Mostrar">${[['', 'Todos'], ...TIPOS.map((t) => [t.id, t.nome])].map(([id, n], i) => `<button type="button" data-filtro="${id}" aria-pressed="${i === 0}">${esc(n)}</button>`).join('')}</div>`;
+const filtros = () => `<div class="filtros" role="group" aria-label="Mostrar" data-r>${[['', 'Todos'], ...TIPOS.map((t) => [t.id, t.nome])].map(([id, n], i) => `<button type="button" data-filtro="${id}" aria-pressed="${i === 0}">${esc(n)}</button>`).join('')}</div>`;
 
 const convite = (titulo = 'Peça o seu orçamento', { zona = false } = {}) => `<section class="convite" aria-labelledby="t-convite">
-  <div class="convite__mancha" aria-hidden="true"></div>
-  <h2 id="t-convite">${esc(titulo)}</h2>
-  <p>Diga-nos a data, o local e quantas crianças.</p>
-  <div class="acoes"><a class="botao" href="${url('/orcamento/')}">Pedir orçamento</a><a class="botao botao--branco" href="${waUrl(WA_GERAL)}" ${FORA}>${icone('whatsapp')}<span>WhatsApp</span></a></div>
-  ${zona ? `<p class="convite__zona">${icone('local')}<span>Vamos a ${esc(PERTO)}</span></p>` : ''}
+  <div class="convite__mancha" aria-hidden="true" data-r="mancha"></div>
+  <h2 id="t-convite" data-r>${esc(titulo)}</h2>
+  <p data-r>Diga-nos a data, o local e quantas crianças.</p>
+  <div class="acoes" data-r><a class="botao" href="${url('/orcamento/')}">Pedir orçamento</a><a class="botao botao--branco" href="${waUrl(WA_GERAL)}" ${FORA}>${icone('whatsapp')}<span>WhatsApp</span></a></div>
+  ${zona ? `<p class="convite__zona" data-r>${icone('local')}<span>Vamos a ${esc(PERTO)}</span></p>` : ''}
 </section>`;
 
 function inicio() {
@@ -95,26 +97,26 @@ function inicio() {
   return `<section class="capa" aria-labelledby="capa-titulo">
   <div class="capa__fundo">${videoCapa()}</div>
   <div class="capa__in">
-    <p class="capa__sobre">Animação infantil em ${esc(MARCA.localidade)} e arredores</p>
-    <h1 class="capa__titulo" id="capa-titulo">Arrancamos sorrisos dos mais verdadeiros e bonitos.</h1>
-    <p class="capa__frase">Pinturas faciais, balões, insufláveis e ateliers para festas, escolas e eventos.</p>
-    <div class="acoes"><a class="botao botao--branco" href="${url('/orcamento/')}">Pedir orçamento</a><a class="botao botao--vidro" href="${waUrl(WA_GERAL)}" ${FORA}>${icone('whatsapp')}<span>WhatsApp</span></a></div>
+    <p class="capa__sobre" data-r>Animação infantil em ${esc(MARCA.localidade)} e arredores</p>
+    <h1 class="capa__titulo" id="capa-titulo" data-r>Arrancamos sorrisos dos mais verdadeiros e bonitos.</h1>
+    <p class="capa__frase" data-r>Pinturas faciais, balões, insufláveis e ateliers para festas, escolas e eventos.</p>
+    <div class="acoes"><a class="botao botao--branco" href="${url('/orcamento/')}" data-r>Pedir orçamento</a><a class="botao botao--vidro" data-r href="${waUrl(WA_GERAL)}" ${FORA}>${icone('whatsapp')}<span>WhatsApp</span></a></div>
   </div>
   ${onda('capa__onda')}
 </section>
 <section class="seccao seccao--pinturas" aria-labelledby="t-pinturas">
-  <h2 id="t-pinturas" class="titulo-centro">Pinturas faciais</h2>
-  <p class="frase-centro">O nosso forte: desenhos cheios de cor, no rosto ou no braço. <a class="ligacao ligacao--texto" href="${url('/animacao/#pinturas')}">Ver mais ${icone('seta')}</a></p>
-  <ul class="pinturas" data-fila-lista>${PINTURAS.map((f, i) => `<li class="pintura pintura--${cor(i)}">${foto(f, { classe: 'recorte', tamanhos: '(min-width: 900px) 168px, 40vw' })}</li>`).join('')}</ul>
-  <div class="acoes acoes--centro"><a class="botao" href="${url('/orcamento/?atividade=pinturas')}">Pedir pinturas</a></div>
+  <h2 id="t-pinturas" class="titulo-centro" data-r>Pinturas faciais</h2>
+  <p class="frase-centro" data-r>O nosso forte: desenhos cheios de cor, no rosto ou no braço. <a class="ligacao ligacao--texto" href="${url('/animacao/#pinturas')}">Ver mais ${icone('seta')}</a></p>
+  <ul class="pinturas" data-fila-lista data-r-fila>${PINTURAS.map((f, i) => `<li class="pintura pintura--${cor(i)}">${foto(f, { classe: 'recorte', tamanhos: '(min-width: 900px) 168px, 40vw' })}</li>`).join('')}</ul>
+  <div class="acoes acoes--centro" data-r><a class="botao" href="${url('/orcamento/?atividade=pinturas')}">Pedir pinturas</a></div>
 </section>
 <section class="seccao seccao--circulos" aria-labelledby="t-servicos">
-  <h2 id="t-servicos" class="titulo-centro">Mais para a festa</h2>
-  <ul class="circulos" data-fila-lista>${SERVICOS_D.map(circulo).join('')}</ul>
+  <h2 id="t-servicos" class="titulo-centro" data-r>Mais para a festa</h2>
+  <ul class="circulos" data-fila-lista data-r-fila>${SERVICOS_D.map(circulo).join('')}</ul>
 </section>
 <section class="seccao" aria-labelledby="t-pack">
-  <div class="pack">
-    <div class="pack__fotos">${foto(pack.fotos[0], { classe: 'pack__foto pack__foto--1', tamanhos: '(min-width: 900px) 300px, 52vw' })}${foto(pack.fotos[1], { classe: 'pack__foto pack__foto--2', tamanhos: '(min-width: 900px) 260px, 44vw' })}</div>
+  <div class="pack" data-r>
+    <div class="pack__fotos" data-r-fila>${foto(pack.fotos[0], { classe: 'pack__foto pack__foto--1', tamanhos: '(min-width: 900px) 300px, 52vw' })}${foto(pack.fotos[1], { classe: 'pack__foto pack__foto--2', tamanhos: '(min-width: 900px) 260px, 44vw' })}</div>
     <div class="pack__texto">
       <h2 id="t-pack">${esc(pack.nome)}</h2>
       <p>${esc(pack.frase)}</p>
@@ -125,24 +127,24 @@ function inicio() {
 </section>
 <section class="seccao" aria-labelledby="t-insuflaveis">
   <div class="fila" data-fila>
-    <h2 id="t-insuflaveis" class="titulo-centro">Insufláveis</h2>
-    <p class="frase-centro">Com a nossa animação ou alugados à parte. <a class="ligacao ligacao--texto" href="${url('/insuflaveis/')}">Ver todos ${icone('seta')}</a></p>
+    <h2 id="t-insuflaveis" class="titulo-centro" data-r>Insufláveis</h2>
+    <p class="frase-centro" data-r>Com a nossa animação ou alugados à parte. <a class="ligacao ligacao--texto" href="${url('/insuflaveis/')}">Ver todos ${icone('seta')}</a></p>
     ${filtros()}
-    <ul class="molduras" data-fila-lista data-filtrada>${MODELOS.map((m, i) => moldura(m, i)).join('')}</ul>
+    <ul class="molduras" data-fila-lista data-filtrada data-r-fila>${MODELOS.map((m, i) => moldura(m, i)).join('')}</ul>
   </div>
 </section>
 ${convite('Peça o seu orçamento', { zona: true })}`;
 }
 
 const cabPagina = (p, i = 0) => `<header class="pagina__cab pagina__cab--${cor(i)}">
-  <h1>${esc(p.titulo)}</h1>
-  <p>${esc(p.frase)}</p>
+  <h1 data-r>${esc(p.titulo)}</h1>
+  <p data-r>${esc(p.frase)}</p>
 </header>`;
 
 function animacao() {
   const todos = [...GRUPOS, { id: 'eventos', nome: EVENTOS.nome, frase: EVENTOS.frase, fotos: EVENTOS.fotos, itens: ['Feiras e festas da terra', 'Escolas e associações de pais', 'Batizados e casamentos'] }];
-  const bloco = (g, i) => `<section class="grupo grupo--${cor(i)}" id="${g.id}" aria-labelledby="t-${g.id}">
-  <ul class="grupo__fotos">${g.fotos.slice(0, 3).map((f) => `<li>${foto(f, { classe: 'recorte', tamanhos: '(min-width: 900px) 150px, 26vw' })}</li>`).join('')}</ul>
+  const bloco = (g, i) => `<section class="grupo grupo--${cor(i)}" id="${g.id}" aria-labelledby="t-${g.id}" data-r>
+  <ul class="grupo__fotos" data-r-fila>${g.fotos.slice(0, 3).map((f) => `<li>${foto(f, { classe: 'recorte', tamanhos: '(min-width: 900px) 150px, 26vw' })}</li>`).join('')}</ul>
   <div class="grupo__texto">
     <h2 id="t-${g.id}">${esc(g.nome)}</h2>
     <p>${esc(g.frase)}</p>
@@ -151,7 +153,7 @@ function animacao() {
 </section>`;
   return `${cabPagina(PAGINAS.animacao, 0)}
 <div class="pagina">
-  <nav class="saltos" aria-label="Nesta página">${todos.map((g) => `<a href="#${g.id}">${esc(g.nome)}</a>`).join('')}</nav>
+  <nav class="saltos" aria-label="Nesta página" data-r>${todos.map((g) => `<a href="#${g.id}">${esc(g.nome)}</a>`).join('')}</nav>
   ${todos.map(bloco).join('\n')}
 </div>
 ${convite('Já escolheu? Peça o orçamento')}`;
@@ -161,8 +163,8 @@ function insuflaveis() {
   return `${cabPagina(PAGINAS.insuflaveis, 1)}
 <div class="pagina">
   ${filtros()}
-  <ul class="molduras molduras--grelha" data-filtrada>${MODELOS.map((m, i) => moldura(m, i, { frase: true })).join('')}</ul>
-  <p class="frase-centro">Toque num insuflável para pedir o orçamento com ele já escolhido.</p>
+  <ul class="molduras molduras--grelha" data-filtrada data-r-grelha>${MODELOS.map((m, i) => moldura(m, i, { frase: true })).join('')}</ul>
+  <p class="frase-centro" data-r>Toque num insuflável para pedir o orçamento com ele já escolhido.</p>
 </div>
 ${convite()}`;
 }
@@ -170,10 +172,10 @@ ${convite()}`;
 function mascotes() {
   return `${cabPagina(PAGINAS.mascotes, 2)}
 <div class="pagina">
-  <ul class="molduras molduras--alto" data-fila-lista>${MASCOTES.map((f, i) => `<li class="moldura moldura--${cor(i)}"><a href="${url('/orcamento/?atividade=mascotes')}">
+  <ul class="molduras molduras--alto" data-fila-lista data-r-fila>${MASCOTES.map((f, i) => `<li class="moldura moldura--${cor(i)}"><a href="${url('/orcamento/?atividade=mascotes')}">
   <span class="moldura__foto">${foto(f, { classe: 'recorte', tamanhos: '(min-width: 1100px) 310px, (min-width: 700px) 30vw, 70vw' })}</span>
 </a></li>`).join('')}</ul>
-  <p class="frase-centro">Toque numa mascote para pedir o orçamento.</p>
+  <p class="frase-centro" data-r>Toque numa mascote para pedir o orçamento.</p>
 </div>
 ${convite()}`;
 }
@@ -182,13 +184,13 @@ function sobre() {
   return `${cabPagina(PAGINAS.sobre, 2)}
 <div class="pagina">
   <div class="sobre">
-    <ul class="sobre__fotos">${['rosto-tigres', 'baloes-animadora', 'pipocas-equipa'].map((f, i) => `<li class="sobre__foto sobre__foto--${i + 1}">${foto(f, { classe: 'recorte', tamanhos: '(min-width: 900px) 260px, 40vw' })}</li>`).join('')}</ul>
-    <p class="sobre__lema">«Arrancamos sorrisos dos mais verdadeiros e bonitos.»</p>
+    <ul class="sobre__fotos" data-r-fila>${['rosto-tigres', 'baloes-animadora', 'pipocas-equipa'].map((f, i) => `<li class="sobre__foto sobre__foto--${i + 1}">${foto(f, { classe: 'recorte', tamanhos: '(min-width: 900px) 260px, 40vw' })}</li>`).join('')}</ul>
+    <p class="sobre__lema" data-r>«Arrancamos sorrisos dos mais verdadeiros e bonitos.»</p>
   </div>
-  <ul class="factos">${FACTOS.map((f, i) => `<li class="facto facto--${cor(i)}"><strong>${esc(f.t)}</strong><span>${esc(f.d)}</span></li>`).join('')}</ul>
+  <ul class="factos" data-r-grelha>${FACTOS.map((f, i) => `<li class="facto facto--${cor(i)}"><strong>${esc(f.t)}</strong><span>${esc(f.d)}</span></li>`).join('')}</ul>
   <section class="opinioes-grelha" aria-labelledby="t-dizem">
-    <h2 id="t-dizem" class="titulo-centro">O que dizem de nós</h2>
-    <ul class="baloes">${TESTEMUNHOS.map((t, i) => `<li class="balao balao--${cor(i)}"><figure><blockquote><p>${esc(t.texto)}</p></blockquote><figcaption>${esc(t.nome)}</figcaption></figure></li>`).join('')}</ul>
+    <h2 id="t-dizem" class="titulo-centro" data-r>O que dizem de nós</h2>
+    <ul class="baloes" data-r-grelha>${TESTEMUNHOS.map((t, i) => `<li class="balao balao--${cor(i)}"><figure><blockquote><p>${esc(t.texto)}</p></blockquote><figcaption>${esc(t.nome)}</figcaption></figure></li>`).join('')}</ul>
   </section>
 </div>
 ${convite()}`;
@@ -196,27 +198,28 @@ ${convite()}`;
 
 const orcamento = () => `${cabPagina(PAGINAS.orcamento, 3)}
 <div class="pagina pagina--estreita">
-  <div class="pedido-folha">${formOrcamento()}</div>
-  <p class="frase-centro">Prefere ligar? <a href="${telHref()}">${esc(telLegivel())}</a> (${esc(notaChamada(MARCA.telefone).toLowerCase())})</p>
+  <div class="pedido-folha" data-r>${formOrcamento()}</div>
+  <p class="frase-centro" data-r>Prefere ligar? <a href="${telHref()}">${esc(telLegivel())}</a> (${esc(notaChamada(MARCA.telefone).toLowerCase())})</p>
 </div>`;
 
 const contactos = () => `${cabPagina(PAGINAS.contactos, 1)}
 <div class="pagina pagina--estreita">
-  <div class="mosaico">${CANAIS().map((c, i) => `<a class="tile tile--${cor(i)}" href="${esc(c.href)}"${c.externo ? ' ' + FORA : ''}>${icone(c.icone, 'icone tile__icone')}<strong>${esc(c.t)}</strong><span>${esc(c.d).replace('@', '<wbr>@')}</span>${c.nota ? `<small>${esc(c.nota)}</small>` : ''}</a>`).join('')}</div>
-  <p class="frase-centro">Vamos a ${esc(zonaTexto())}.</p>
+  <div class="mosaico" data-r-grelha>${CANAIS().map((c, i) => `<a class="tile tile--${cor(i)}" href="${esc(c.href)}"${c.externo ? ' ' + FORA : ''}>${icone(c.icone, 'icone tile__icone')}<strong>${esc(c.t)}</strong><span>${esc(c.d).replace('@', '<wbr>@')}</span>${c.nota ? `<small>${esc(c.nota)}</small>` : ''}</a>`).join('')}</div>
+  <p class="frase-centro" data-r>Vamos a ${esc(zonaTexto())}.</p>
   ${identificacaoLinha()}
 </div>`;
 
 const legal = (doc) => `${cabPagina(doc, 0)}
-<div class="pagina pagina--estreita"><div class="texto">${doc.html()}</div></div>`;
+<div class="pagina pagina--estreita"><div class="texto" data-r>${doc.html()}</div></div>`;
 
 const erro = () => `${cabPagina(ERRO, 2)}
-<div class="pagina pagina--estreita centro"><div class="acoes acoes--centro"><a class="botao" href="${url('/')}">Início</a><a class="botao botao--branco" href="${url('/animacao/')}">Ver a animação</a></div></div>`;
+<div class="pagina pagina--estreita centro"><div class="acoes acoes--centro" data-r><a class="botao" href="${url('/')}">Início</a><a class="botao botao--branco" href="${url('/animacao/')}">Ver a animação</a></div></div>`;
 
 export const variante = {
   nome: 'Mistura',
   tema: '#fff8fb',
   fontes: ['fredoka.woff2', 'nunito.woff2'],
+  revela: true,
   cabecalho,
   rodape,
   paginas: () => paginas({ inicio, animacao, insuflaveis, mascotes, sobre, orcamento, contactos, legal, erro }),

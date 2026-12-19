@@ -3,6 +3,9 @@ import { CFG, MARCA, esc, asset, absoluto, absolutoAsset, preloadPoster } from '
 
 export const PROPOSTAS = { a: 'Borboleta', b: 'Aguarela', c: 'Recreio', d: 'Mistura' };
 const TITULO_INICIO = `${MARCA.nome} — animação infantil`;
+/** As coisas que aparecem quando se desce (19 dez, a D): a classe vai já no <head>, para nada piscar antes de se esconder;
+    se o site.js não chegar em 3 s, sai e fica tudo à vista. */
+const REVELAR = "document.documentElement.classList.add('revelar');setTimeout(function(){if(!window.mcRevela)document.documentElement.classList.remove('revelar')},3000)";
 
 /** As páginas que só algumas propostas têm: nas outras, a barrinha leva ao início. */
 const SO_NAS = { '/mascotes/': ['d'] };
@@ -31,7 +34,7 @@ export function documento(v, pg) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>${esc(titulo)}</title>
+${v.revela ? `<script>${REVELAR}</script>\n` : ''}<title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
 ${indexar ? `<link rel="canonical" href="${absoluto(pg.caminho)}">` : '<meta name="robots" content="noindex, nofollow">'}
 <meta property="og:type" content="website">
