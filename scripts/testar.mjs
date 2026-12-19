@@ -1,4 +1,4 @@
-// Confere o site construído (_site/, as três propostas): ligações, âncoras e ficheiros que existem, um só <h1>, título,
+// Confere o site construído (_site/, a proposta D na raiz): ligações, âncoras e ficheiros que existem, um só <h1>, título,
 // descrição e partilha em cada página, noindex na pré-visualização, o WhatsApp sempre para o número da marca, os
 // «?insuflavel=», «?atividade=» e «?tipo=» que apontam para coisas que existem, o rodapé sem os dados da empresa, o Livro de
 // Reclamações no rodapé de todas as páginas, o custo da chamada junto de cada número e de cada ligação tel:, nada depois do
@@ -24,9 +24,10 @@ const paginas = [];
     if (statSync(f).isDirectory()) { if (n !== 'assets') andar(f); } else if (n.endsWith('.html')) paginas.push(f);
   }
 })(site);
-// A, B e C: início, animação, insufláveis, sobre, orçamento, contactos, termos, privacidade e 404; a D tem ainda as mascotes
-const esperadas = 3 * 9 + 10;
-if (paginas.length !== esperadas) falha(site, `esperava ${esperadas} páginas (A, B e C com 9, a D com 10), há ${paginas.length}`);
+// só a D (a cliente escolheu-a a 19 dez): início, animação, insufláveis, mascotes, sobre, orçamento, contactos, termos,
+// privacidade e 404
+const esperadas = 10;
+if (paginas.length !== esperadas) falha(site, `esperava ${esperadas} páginas (as da D), há ${paginas.length}`);
 
 const semBase = (c) => (base && c.startsWith(base) ? c.slice(base.length) || '/' : c);
 const ficheiroDe = (href) => {
@@ -48,6 +49,8 @@ for (const f of paginas) {
   if (!/<title>[^<]{5,}<\/title>/.test(h)) falha(f, 'sem <title>');
   if (!/<meta name="description" content="[^"]{20,}">/.test(h)) falha(f, 'sem descrição');
   if (!h.includes('name="robots" content="noindex')) falha(f, 'a pré-visualização tem de ser noindex');
+  if (!h.includes('<html lang="pt-PT" class="v-d">')) falha(f, 'não é a proposta D');
+  if (h.includes('class="propostas"')) falha(f, 'ainda tem a barrinha das propostas');
   if ((h.match(/<h1[\s>]/g) || []).length !== 1) falha(f, 'tem de ter um só <h1>');
   const semScripts = h.replace(/<script[\s\S]*?<\/script>/g, '');
   if (/undefined|NaN|\[object /.test(semScripts)) falha(f, 'texto estragado (undefined/NaN/[object])');
@@ -113,10 +116,13 @@ for (const f of paginas) {
   const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
   if (/class="lr-/.test(main)) falha(f, 'o Livro de Reclamações (o botão) só vai no rodapé');
 }
-for (const v of ['a', 'b', 'c', 'd']) {
-  if (!existsSync(join(site, 'assets/css', v + '.css'))) falha(site, `falta assets/css/${v}.css`);
-  if (!existsSync(join(site, 'assets/marca', `partilha-${v}.jpg`))) falha(site, `falta a imagem de partilha da proposta ${v}`);
+if (existsSync(join(site, 'propostas'))) falha(site, 'ainda há a pasta propostas/ (só a D, na raiz)');
+for (const v of ['a', 'b', 'c']) {
+  if (existsSync(join(site, 'assets/css', v + '.css'))) falha(site, `o CSS da proposta ${v} não devia ir`);
+  if (existsSync(join(site, 'assets/marca', `partilha-${v}.jpg`))) falha(site, `a imagem de partilha da proposta ${v} não devia ir`);
 }
+if (!existsSync(join(site, 'assets/css/d.css'))) falha(site, 'falta assets/css/d.css');
+if (!existsSync(join(site, 'assets/marca/partilha-d.jpg'))) falha(site, 'falta a imagem de partilha da D');
 for (const f of ['favicon.ico', 'favicon.svg', 'icone-180.png', 'icone-512.png']) if (!existsSync(join(site, 'assets/marca', f))) falha(site, `falta assets/marca/${f}`);
 if (!existsSync(join(site, '.nojekyll'))) falha(site, 'falta o .nojekyll');
 if (!/Disallow: \//.test(readFileSync(join(site, 'robots.txt'), 'utf8'))) falha(site, 'o robots.txt da pré-visualização tem de fechar o site');

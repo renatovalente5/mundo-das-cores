@@ -1,8 +1,8 @@
 # A PRÉ-VISUALIZAÇÃO do site da Mundo das Cores, num Worker da Cloudflare só de ficheiros (mundo-das-cores-site):
 # nenhum site fica no GitHub Pages (regra de 14 dez 2026). O endereço (workers.dev, na raiz) está na variável SITE_URL.
 #
-# Cada envio para a main constrói as propostas de desenho (A «Borboleta» na raiz, B «Aguarela», C «Recreio» e D
-# «Mistura» da A com a B em /propostas/b/, /propostas/c/ e /propostas/d/), sempre com noindex. Os ícones e as imagens de partilha já vão feitos no repositório
+# Cada envio para a main constrói o site: a proposta D «Mistura», na raiz (até 19 dez havia quatro para escolher; a
+# cliente escolheu a D), sempre com noindex. Os ícones e as imagens de partilha já vão feitos no repositório
 # (assets/marca/).
 #
 # DOIS JOBS: o «construir» (sem segredos: constrói, testa e embrulha a _site num artefacto) e o «publicar» (só ele
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: Construir as três propostas
+      - name: Construir o site
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
@@ -46,9 +46,10 @@ jobs:
       - name: Conferir o que sai
         run: |
           set -euo pipefail
-          for f in _site/index.html _site/404.html _site/propostas/b/index.html _site/propostas/c/index.html _site/propostas/d/index.html; do
+          for f in _site/index.html _site/404.html _site/mascotes/index.html; do
             test -f "$f" || { echo "FALTA $f"; exit 1; }
           done
+          test ! -e _site/propostas || { echo "só a D, na raiz: não devia haver _site/propostas"; exit 1; }
           grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }
           echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
       - name: Preparar para a Cloudflare

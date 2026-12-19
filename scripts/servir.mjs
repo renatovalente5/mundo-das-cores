@@ -1,4 +1,4 @@
-// Servidor local da pré-visualização (as três propostas em _site/): node scripts/servir.mjs [porta] [pasta]
+// Servidor local da pré-visualização (o site em _site/): node scripts/servir.mjs [porta] [pasta]
 // Responde a pedidos com Range (o Safari só toca vídeos assim) e manda sempre no-cache.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';

@@ -23,6 +23,12 @@ rm -f .nojekyll
     echo "/$pasta/ /$pasta/index.html 200"
     echo "/$pasta /$pasta/ 301"
   done
+  # enquanto havia propostas para escolher (até 19 dez 2026), a B, a C e a D estavam em /propostas/b/, /propostas/c/ e
+  # /propostas/d/: os endereços antigos vão para os mesmos sítios na raiz, que agora são da D
+  for p in b c d; do
+    echo "/propostas/$p / 301"
+    echo "/propostas/$p/* /:splat 301"
+  done
 } > _redirects
 
 # O Worker aceita no máximo 2000 regras no _redirects.
