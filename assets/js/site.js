@@ -31,7 +31,10 @@
   function fecharMenu(devolverFoco) {
     if (!menu || menu.hidden) return;
     menu.hidden = true; botaoMenu.setAttribute('aria-expanded', 'false'); html.classList.remove('menu-aberto');
-    if (devolverFoco) botaoMenu.focus();
+    /* sem rolar: o botão está sempre à vista, preso no cimo do ecrã, mas fica dentro dos 104 px do scroll-padding-top
+       (o das âncoras) e, desde que o cabeçalho é «sticky», o foco fazia a página subir (no Safari ao tocar em
+       «Fechar»; no Chrome com o Esc) */
+    if (devolverFoco) botaoMenu.focus({ preventScroll: true });
   }
   if (botaoMenu && menu) {
     botaoMenu.addEventListener('click', function () {
@@ -45,9 +48,30 @@
     window.addEventListener('resize', function () { if (window.innerWidth >= 900) fecharMenu(false); });
   }
 
-  /* ——— cabeçalho: muda quando se desce (por cima do vídeo é transparente) ——— */
-  var cab = $('[data-cabecalho]');
-  function estadoCabecalho() { if (cab) cab.classList.toggle('rolado', window.scrollY > 8); }
+  /* ——— cabeçalho: muda quando se desce (por cima do vídeo é transparente) ———
+     Na D também encolhe ao descer, a acompanhar o dedo: --p vai de 0 (no topo) a 1 (depois de descer a diferença entre a
+     altura grande e a pequena, --topo-max e --topo-min no d.css), e o CSS faz com ele SÓ o tamanho do logótipo. A
+     posição da barra é toda do CSS (dois «sticky»): se dependesse daqui, a subir depressa chegava um fotograma atrasada
+     (o Renato, 19 dez 2026: «tem de ser fluido e ir direto para o sitio certo»). As medidas leem-se do CSS quando ele
+     chega, no «resize», no «load» e quando muda o «reduzir movimento», nunca a cada fotograma; antes de o CSS chegar não
+     se lê nada (ver «comCss») e volta-se a tentar no deslizar seguinte. */
+  var cab = $('[data-cabecalho]'), medido = false, encolher = 0, pAgora = -1;
+  function medirCabecalho() {
+    if (!cab || !cssPronto) return;
+    var cs = getComputedStyle(cab);
+    encolher = Math.max(0, (parseFloat(cs.getPropertyValue('--topo-max')) || 0) - (parseFloat(cs.getPropertyValue('--topo-min')) || 0));
+    medido = true;
+  }
+  function estadoCabecalho() {
+    if (!cab) return;
+    var y = window.scrollY || 0;
+    cab.classList.toggle('rolado', y > 8);
+    if (!medido) medirCabecalho();
+    // com «reduzir movimento» as duas alturas são iguais: nada encolhe e o --p fica a 0
+    var p = encolher ? Math.round(Math.min(1, Math.max(0, y / encolher)) * 1000) / 1000 : 0;
+    if (p !== pAgora) { pAgora = p; cab.style.setProperty('--p', String(p)); }
+  }
+  function remedirCabecalho() { medido = false; estadoCabecalho(); }
 
   /* ——— as coisas aparecem quando chegam ao ecrã (19 dez; só a D as marca): data-r (cada uma por si), data-r-grelha
      (cada filho por si), data-r-fila (os filhos todos, um a um). A classe «revelar» vem do <head>, para nada piscar;
@@ -186,13 +210,16 @@
     });
   }
   window.addEventListener('scroll', aoRolar, { passive: true });
-  window.addEventListener('resize', aoRolar);
-  estadoCabecalho(); // só lê o scrollY: pode ser já
+  window.addEventListener('resize', function () { medido = false; aoRolar(); });
+  window.addEventListener('load', remedirCabecalho);
+  var mqMenos = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (mqMenos && mqMenos.addEventListener) mqMenos.addEventListener('change', remedirCabecalho);
+  estadoCabecalho(); // só mede o CSS se ele já chegou: pode ser já
   comCss(function () {
     if ('ResizeObserver' in window) new ResizeObserver(aoRolar).observe(doc.body);
-    aoRolar();
+    aoRolar(); // também lê as medidas do cabeçalho, se ainda não as tinha
+    /* as transições do cabeçalho (o fundo, a troca dos logótipos e o tamanho do logótipo) só ligam depois de a página
+       se ver como está, já com o --p lido do CSS: aberta a meio, não encolhe à vista */
+    if (cab && window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(function () { cab.classList.add('pronto'); }); });
   });
-  /* as transições do cabeçalho (o logótipo que encolhe) só ligam depois de a página se ver como está: aberta a meio,
-     não encolhe à vista */
-  if (cab && window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(function () { cab.classList.add('pronto'); }); });
 })();
