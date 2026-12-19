@@ -8,6 +8,24 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   var parametro = function (n) { var m = new RegExp('[?&]' + n + '=([\\w-]+)').exec(location.search); return m ? m[1] : ''; };
 
+  /* ——— o que mede a página espera pelo CSS ———
+     O Safari pode correr este ficheiro antes de o CSS chegar. Medir a página nessa altura (o rodapé, as filas, a altura
+     da página) faz o WebKit calcular os estilos sem o CSS, e quando o CSS chega o que está marcado para aparecer
+     apaga-se com transição: no primeiro ecrã via-se logo, quase inteiro, em vez de entrar. Então as medidas esperam
+     pelas folhas de estilo (e não pelo «load» da página: na D, o primeiro ecrã fica escondido até a vigia o mostrar). */
+  var cssPronto = false, depoisDoCss = [];
+  function comCss(fn) { if (cssPronto) fn(); else depoisDoCss.push(fn); }
+  (function () {
+    var falta = $$('link[rel="stylesheet"]').filter(function (l) { return !l.sheet; }), n = falta.length;
+    var pronto = function () { if (cssPronto) return; cssPronto = true; depoisDoCss.splice(0).forEach(function (fn) { fn(); }); };
+    if (!n) { cssPronto = true; return; }
+    falta.forEach(function (l) {
+      var uma = function () { if (--n <= 0) pronto(); };
+      l.addEventListener('load', uma); l.addEventListener('error', uma);
+    });
+    window.addEventListener('load', pronto); // de reserva
+  })();
+
   /* ——— menu do telemóvel ——— */
   var botaoMenu = $('[data-menu-botao]'), menu = $('[data-menu]');
   function fecharMenu(devolverFoco) {
@@ -48,7 +66,7 @@
           .sort(function (a, b) { var ra = a.boundingClientRect, rb = b.boundingClientRect; return Math.abs(ra.top - rb.top) > 12 ? ra.top - rb.top : ra.left - rb.left; })
           .forEach(function (e, k) { revelar(e.target, Math.min(k, 6) * 90); vigia.unobserve(e.target); });
       }, { rootMargin: '0px 0px -10% 0px' });
-      porRevelar.forEach(function (el) { vigia.observe(el); });
+      comCss(function () { porRevelar.forEach(function (el) { vigia.observe(el); }); });
     }
   }
   /* no fim da página (ou numa página que nem chega a rolar) o que ainda falta aparece já: a vigia só vê o que passa
@@ -60,7 +78,7 @@
     porRevelar.forEach(function (el) { if (!el.classList.contains('visto')) revelar(el, 0); });
     porRevelar = []; if (vigia) vigia.disconnect();
   }
-  if (porRevelar.length) setTimeout(function () { fimLigado = true; revelarNoFim(); }, 900);
+  if (porRevelar.length) comCss(function () { setTimeout(function () { fimLigado = true; revelarNoFim(); }, 900); });
 
   /* ——— filas que deslizam (setas no computador; o dedo no telemóvel) ——— */
   $$('[data-fila]').forEach(function (fila) {
@@ -81,7 +99,7 @@
     if (seg) seg.addEventListener('click', function () { lista.scrollBy({ left: passo(), behavior: menosMovimento ? 'auto' : 'smooth' }); });
     lista.addEventListener('scroll', atualizar, { passive: true });
     window.addEventListener('resize', atualizar);
-    atualizar();
+    comCss(atualizar);
   });
 
   /* ——— filtro dos insufláveis (muda só a lista, a página fica onde está); ?tipo=agua vindo de outra página ——— */
@@ -169,8 +187,11 @@
   }
   window.addEventListener('scroll', aoRolar, { passive: true });
   window.addEventListener('resize', aoRolar);
-  if ('ResizeObserver' in window) new ResizeObserver(aoRolar).observe(doc.body);
-  aoRolar();
+  estadoCabecalho(); // só lê o scrollY: pode ser já
+  comCss(function () {
+    if ('ResizeObserver' in window) new ResizeObserver(aoRolar).observe(doc.body);
+    aoRolar();
+  });
   /* as transições do cabeçalho (o logótipo que encolhe) só ligam depois de a página se ver como está: aberta a meio,
      não encolhe à vista */
   if (cab && window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(function () { cab.classList.add('pronto'); }); });
