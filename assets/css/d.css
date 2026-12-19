@@ -329,6 +329,10 @@
 .v-d .topo { --topo-min: 88px; --topo-max: 100px; --logo-min: 64px; --logo-max: 78px; --p: 0; --delta: calc(var(--topo-max) - var(--topo-min));
   position: sticky; top: calc(-1 * var(--delta)); display: flow-root; height: var(--topo-max); margin-bottom: calc(-1 * var(--topo-max)); }
 .v-d .topo__in { position: sticky; top: 0; height: var(--topo-min); margin-top: calc(var(--delta) / 2); }
+/* o foco num botão da barra não faz a página subir. A barra está sempre à vista, presa no cimo, mas fica dentro dos 104 px
+   do scroll-padding-top do <html> (o das âncoras) e os navegadores rolavam para a «mostrar» (o Chrome com o Tab subia
+   ~440 px). Esta margem desce 104 px a zona que o foco quer ver, só nos botões da barra: o menu do telemóvel fica de fora */
+.v-d .topo__in a, .v-d .topo__in button { scroll-margin: -104px 0 104px; }
 .v-d .topo__logo { height: calc(var(--logo-max) - (var(--logo-max) - var(--logo-min)) * var(--p)); }
 /* o menu do telemóvel começa onde o cabeçalho acaba (com o menu aberto a página não rola: o --p fica certo) */
 .v-d .menu { top: calc(var(--topo-max) - var(--delta) * var(--p)); }
