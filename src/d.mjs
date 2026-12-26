@@ -15,6 +15,7 @@ import { notaChamada } from '../legal-comum/index.mjs';
 import { ANO, MARCA, SERVICOS, GRUPOS, EVENTOS, MODELOS, TIPOS, TESTEMUNHOS, esc, url, icone, foto, videoCapa, marcaImg, waUrl, WA_GERAL, telHref, telLegivel, FORA, grupo } from './util.mjs';
 import { PAGINAS, FACTOS, MENU, CANAIS, identificacaoLinha, formOrcamento, ERRO, zonaTexto } from './conteudo.mjs';
 import { paginas } from './paginas.mjs';
+import { assinatura } from './assinatura-r-digital.mjs';
 
 const atual = (pg, id) => (pg.id === id ? ' aria-current="page"' : '');
 const PERTO = FACTOS.find((f) => f.t === 'Perto de si').d; // «Vila do Conde, Póvoa de Varzim, Porto e arredores.» (a lista inteira está nos Contactos)
@@ -66,6 +67,7 @@ function rodape() {
     <span class="rodape__copy">© ${ANO} ${esc(MARCA.nome)}</span>
     <span class="rodape__legais"><a href="${url('/termos/')}">Termos</a><a href="${url('/privacidade/')}">Privacidade</a>${livroReclamacoes()}</span>
   </div>
+  ${assinatura({ tom: 'escuro' })}
 </footer>`;
 }
 
