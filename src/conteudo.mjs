@@ -128,7 +128,7 @@ export const PRIVACIDADE = {
 ${identificacao()}
 <h2>Que dados e para quê</h2>
 <ul>
-  <li><strong>Pedidos de orçamento e mensagens:</strong> o nome, o número de telefone, os dados da festa (data, local, quantas crianças, o tema e o nome da criança, se o disser) e o que nos envia, para responder e fazer o orçamento (diligências pré-contratuais). Guardamos estas mensagens até 12 meses depois da última troca.</li>
+  <li><strong>Pedidos de orçamento e mensagens:</strong> o nome, o número de telefone, os dados da festa (data, local, quantas crianças, o tema e o nome da criança, se o disser) e o que nos envia, para responder e fazer o orçamento (diligências pré-contratuais). Guardamos estas mensagens enquanto fizerem falta para isso.</li>
   <li><strong>Reservas:</strong> o nome, o contacto, o local da festa e o NIF, se pedir fatura, para fazer a animação e passar a fatura (execução do contrato e obrigações fiscais). As faturas guardam-se 10 anos, como a lei fiscal obriga.</li>
   <li><strong>Fotografias:</strong> ${esc(FRASE_FOTOGRAFIAS)}</li>
   <li><strong>Este site</strong> não usa cookies nem estatísticas. O pedido de orçamento não guarda nada: só escreve a mensagem e abre o WhatsApp, onde decide se a envia.</li>
